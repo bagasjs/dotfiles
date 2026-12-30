@@ -1,5 +1,5 @@
 set nocompatible
-filetype off
+filetype plugin on
 syntax on
 
 "For windows only
@@ -10,7 +10,10 @@ set t_vb=
 set number
 set relativenumber
 set numberwidth=6
-autocmd BufEnter term://* setlocal nonumber norelativenumber
+augroup terminal_settings
+    autocmd!
+    autocmd TerminalOpen * setlocal nonumber norelativenumber
+augroup END
 
 set tabstop=4
 set softtabstop=4
@@ -27,10 +30,11 @@ set incsearch
 set clipboard=unnamed,unnamedplus
 set nobackup
 set notermguicolors
-set undofile
+set noundofile
 
 let g:mapleader = " "
 let g:maplocalleader = " "
+let g:netrw_banner=0
 
 nnoremap j gj
 nnoremap k gk
@@ -57,3 +61,11 @@ nnoremap <leader><tab>t <CMD>tab term<CR>
 tnoremap <ESC> <C-\><C-n>
 
 colorscheme habamax
+
+" Fuzzy Finding
+" Now we can
+" - Hit tab on :find this will autocomplete i.e. :find *.go
+" - :buffer or :b will autocomplete
+set path+=**
+set wildmenu
+
