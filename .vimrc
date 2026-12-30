@@ -68,7 +68,11 @@ nnoremap <leader><tab>[ <cmd>tabprevious<cr>
 nnoremap <leader><tab>t <CMD>tab term<CR>
 tnoremap <ESC> <C-\><C-n>
 
-colorscheme habamax
+" Set color scheme
+let g:custom_colorscheme = "habamax-custom"
+if index(getcompletion('', 'color'), g:custom_colorscheme) >= 0
+    execute "colorscheme " . g:custom_colorscheme
+endif
 
 " Fuzzy Finding
 " Now we can
