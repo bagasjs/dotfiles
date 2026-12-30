@@ -14,6 +14,11 @@ augroup terminal_settings
     autocmd!
     autocmd TerminalOpen * setlocal nonumber norelativenumber
 augroup END
+augroup elysia
+    autocmd!
+    autocmd BufNewFile,BufRead *.blade.php set filetype=html
+    autocmd BufNewFile,BufRead *.ely set filetype=rust
+augroup END
 
 set tabstop=4
 set softtabstop=4
@@ -31,6 +36,7 @@ set clipboard=unnamed,unnamedplus
 set nobackup
 set notermguicolors
 set noundofile
+set noshowmatch
 
 let g:mapleader = " "
 let g:maplocalleader = " "
@@ -69,3 +75,9 @@ colorscheme habamax
 set path+=**
 set wildmenu
 
+set completeopt=menuone,noinsert,noselect
+set complete=.,w,b,u,t
+
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+inoremap <expr> <CR> pumvisible() ? "\<C-y>" : "\<CR>"
